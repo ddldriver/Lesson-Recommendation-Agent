@@ -1,3 +1,0 @@
-cd "D:\Files\PyCharmProjects\Lesson Recommendation Agent"
-$env:Path = "C:\Users\11210\.cache\codex-runtimes\codex-primary-runtime\dependencies\node\bin;C:\Users\11210\.cache\codex-runtimes\codex-primary-runtime\dependencies\bin\fallback;$env:Path"
-pnpm dev
