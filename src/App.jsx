@@ -1,5 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowDown, ArrowUp, BookOpen, Bot, GraduationCap, MessageCircle, RotateCcw, Send, Sparkles, X } from 'lucide-react';
+import ReactMarkdown from 'react-markdown';
+import remarkBreaks from 'remark-breaks';
+import remarkGfm from 'remark-gfm';
+
+const markdownPlugins = [remarkGfm, remarkBreaks];
+const markdownComponents = {
+  a: ({ node: _node, ...props }) => <a {...props} target="_blank" rel="noopener noreferrer" />,
+  table: ({ node: _node, ...props }) => <div className="markdown-table-wrap"><table {...props} /></div>,
+};
 
 const initialMessages = [
   { id: 1, role: 'user', text: '我需要修多少学分？', time: '09:41' },
@@ -100,7 +109,15 @@ export default function App() {
               {message.role === 'assistant' && <div className="avatar assistant-avatar"><Bot size={17} /></div>}
               <div className="message-stack">
                 {message.role === 'assistant' && <span className="sender-label">选课推荐助手</span>}
-                <div className="bubble">{message.text}</div>
+                {message.role === 'assistant' ? (
+                  <div className="bubble markdown-bubble">
+                    <ReactMarkdown remarkPlugins={markdownPlugins} components={markdownComponents}>
+                      {message.text}
+                    </ReactMarkdown>
+                  </div>
+                ) : (
+                  <div className="bubble plain-bubble">{message.text}</div>
+                )}
                 <time className="message-time">{message.time}</time>
               </div>
               {message.role === 'user' && <div className="avatar user-avatar">我</div>}

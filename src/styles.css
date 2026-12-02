@@ -77,11 +77,56 @@ button { -webkit-tap-highlight-color: transparent; }
 .avatar { flex: 0 0 30px; width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center; font-size: 11px; }
 .assistant-avatar { color: #6272cf; background: #e9edff; }
 .user-avatar { color: white; background: #6375d6; font-weight: 600; }
-.message-stack { max-width: min(76%, 540px); display: flex; flex-direction: column; align-items: flex-start; }
-.from-user .message-stack { align-items: flex-end; }
+.message-stack { max-width: min(82%, 650px); display: flex; flex-direction: column; align-items: flex-start; }
+.from-user .message-stack { max-width: min(76%, 540px); align-items: flex-end; }
 .sender-label { margin: 0 0 6px 3px; color: #8d9aab; font-size: 10px; }
-.bubble { padding: 12px 15px; border-radius: 4px 13px 13px 13px; color: #34445c; background: #eaf1fa; border: 1px solid rgba(216,228,242,.7); font-size: 13px; line-height: 1.8; white-space: pre-wrap; overflow-wrap: anywhere; }
+.bubble { padding: 12px 15px; border-radius: 4px 13px 13px 13px; color: #34445c; background: #eaf1fa; border: 1px solid rgba(216,228,242,.7); font-size: 13px; line-height: 1.8; overflow-wrap: anywhere; }
+.plain-bubble { white-space: pre-wrap; }
 .from-user .bubble { color: white; background: #566bc9; border-color: #566bc9; border-radius: 13px 4px 13px 13px; }
+.markdown-bubble { min-width: 0; white-space: normal; }
+.markdown-bubble > :first-child { margin-top: 0; }
+.markdown-bubble > :last-child { margin-bottom: 0; }
+.markdown-bubble p { margin: 0 0 .7em; }
+.markdown-bubble p:last-child { margin-bottom: 0; }
+.markdown-bubble h1,
+.markdown-bubble h2,
+.markdown-bubble h3,
+.markdown-bubble h4 {
+  margin: 1em 0 .48em;
+  color: #293b58;
+  font-weight: 650;
+  line-height: 1.5;
+}
+.markdown-bubble h1:first-child,
+.markdown-bubble h2:first-child,
+.markdown-bubble h3:first-child,
+.markdown-bubble h4:first-child { margin-top: 0; }
+.markdown-bubble h1 { font-size: 16px; }
+.markdown-bubble h2 { font-size: 15px; }
+.markdown-bubble h3 { padding-left: 8px; border-left: 3px solid #7584d9; font-size: 14px; }
+.markdown-bubble h4 { color: #40506a; font-size: 13px; }
+.markdown-bubble strong { color: #2c3c56; font-weight: 650; }
+.markdown-bubble ul,
+.markdown-bubble ol { margin: .35em 0 .8em; padding-left: 1.45em; }
+.markdown-bubble ul:last-child,
+.markdown-bubble ol:last-child { margin-bottom: 0; }
+.markdown-bubble li { margin: .3em 0; padding-left: 2px; }
+.markdown-bubble li::marker { color: #6b7bd3; font-weight: 600; }
+.markdown-bubble li > p { margin: 0; }
+.markdown-bubble a { color: #5368c6; text-decoration: underline; text-decoration-color: #b7c1ed; text-underline-offset: 2px; }
+.markdown-bubble a:hover { color: #3f55b6; }
+.markdown-bubble code { padding: 2px 5px; border-radius: 4px; color: #47558b; background: #f4f6fc; font-family: 'Cascadia Code', Consolas, monospace; font-size: .9em; }
+.markdown-bubble pre { max-width: 100%; overflow-x: auto; margin: .7em 0; padding: 11px 13px; border-radius: 7px; background: #f3f6fb; }
+.markdown-bubble pre code { padding: 0; background: transparent; font-size: 11px; line-height: 1.65; }
+.markdown-bubble blockquote { margin: .6em 0; padding: 2px 0 2px 11px; border-left: 3px solid #aebbea; color: #60718a; }
+.markdown-bubble hr { height: 1px; margin: 12px 0; border: 0; background: #dce4f0; }
+.markdown-bubble input[type='checkbox'] { margin: 0 .45em 0 0; accent-color: #6979d3; }
+.markdown-table-wrap { max-width: 100%; overflow-x: auto; margin: .7em 0; border: 1px solid #dce4f0; border-radius: 7px; }
+.markdown-bubble table { width: 100%; border-collapse: collapse; font-size: 11px; line-height: 1.65; }
+.markdown-bubble th,
+.markdown-bubble td { padding: 7px 9px; border-bottom: 1px solid #e3e9f2; text-align: left; }
+.markdown-bubble th { color: #435370; background: #f1f4fa; font-weight: 600; }
+.markdown-bubble tr:last-child td { border-bottom: 0; }
 .message-time { margin: 5px 4px 0; color: #aab5c4; font-size: 9px; }
 .from-user .message-time { text-align: right; }
 .typing-row { margin-top: 19px; }
@@ -126,7 +171,8 @@ button { -webkit-tap-highlight-color: transparent; }
   .brand-mark { width: 38px; height: 38px; }
   .conversation { padding: 18px 16px 14px; }
   .welcome-note { margin-left: 38px; }
-  .message-stack { max-width: 82%; }
+  .message-stack,
+  .from-user .message-stack { max-width: 82%; }
   .composer-area { padding: 13px 14px max(12px, env(safe-area-inset-bottom)); }
   .suggestions { gap: 6px; }
   .suggestion-chip { padding: 0 8px; font-size: 10px; }
